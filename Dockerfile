@@ -1,8 +1,6 @@
-FROM ubuntu:latest
-RUN apt-get update -y
-RUN apt-get install -y python-pip python-dev build-essential
-COPY . /app
+FROM python:3.12-slim
 WORKDIR /app
-RUN pip install -r requirements.txt
-ENTRYPOINT ["python"]
-RUN python -m app.py
+COPY requirements.txt ./
+RUN python -m pip install --no-cache-dir -r requirements.txt
+COPY app.py ./
+CMD ["flask", "--app", "app", "run", "--host=0.0.0.0"]
